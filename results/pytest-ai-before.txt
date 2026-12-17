@@ -1,0 +1,129 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/delgermaa/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/delgermaa/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 29 items
+
+tests_ai/test_validators.py::test_valid_emails_are_accepted[user@example.com] PASSED [  3%]
+tests_ai/test_validators.py::test_valid_emails_are_accepted[a@b.co] PASSED [  6%]
+tests_ai/test_validators.py::test_valid_emails_are_accepted[first.last@mail.example.mn] PASSED [ 10%]
+tests_ai/test_validators.py::test_valid_emails_are_accepted[user+tag@example.org] PASSED [ 13%]
+tests_ai/test_validators.py::test_missing_at_is_rejected PASSED          [ 17%]
+tests_ai/test_validators.py::test_more_than_one_at_is_rejected[a@@b.com] FAILED [ 20%]
+tests_ai/test_validators.py::test_more_than_one_at_is_rejected[a@b@c.com] FAILED [ 24%]
+tests_ai/test_validators.py::test_domain_without_dot_is_rejected[user@localhost] FAILED [ 27%]
+tests_ai/test_validators.py::test_domain_without_dot_is_rejected[first.last@example] FAILED [ 31%]
+tests_ai/test_validators.py::test_domain_starting_with_dot_is_rejected FAILED [ 34%]
+tests_ai/test_validators.py::test_empty_local_part_is_rejected FAILED    [ 37%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected PASSED     [ 41%]
+tests_ai/test_validators.py::test_test_com_domain_uppercase_is_rejected FAILED [ 44%]
+tests_ai/test_validators.py::test_similar_domain_is_not_confused_with_test_com PASSED [ 48%]
+tests_ai/test_validators.py::test_empty_string_is_rejected PASSED        [ 51%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[] PASSED        [ 55%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[a] PASSED       [ 58%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[abc123] PASSED  [ 62%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[abcd123] PASSED [ 65%]
+tests_ai/test_validators.py::test_exactly_8_with_letter_and_digit_is_strong PASSED [ 68%]
+tests_ai/test_validators.py::test_7_with_letter_and_digit_is_still_weak PASSED [ 72%]
+tests_ai/test_validators.py::test_letters_only_is_medium[abcdefgh] PASSED [ 75%]
+tests_ai/test_validators.py::test_letters_only_is_medium[ABCDEFGHIJ] PASSED [ 79%]
+tests_ai/test_validators.py::test_digits_only_is_medium[12345678] PASSED [ 82%]
+tests_ai/test_validators.py::test_digits_only_is_medium[0000000000] PASSED [ 86%]
+tests_ai/test_validators.py::test_symbols_only_is_weak FAILED            [ 89%]
+tests_ai/test_validators.py::test_letter_and_digit_long_is_strong[Passw0rd!] PASSED [ 93%]
+tests_ai/test_validators.py::test_letter_and_digit_long_is_strong[longpassword2026] PASSED [ 96%]
+tests_ai/test_validators.py::test_letter_and_digit_long_is_strong[\u043d\u0443\u0443\u0446\u04af\u04332026] PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_more_than_one_at_is_rejected[a@@b.com] __________________
+
+email = 'a@@b.com'
+
+    @pytest.mark.parametrize("email", ["a@@b.com", "a@b@c.com"])
+    def test_more_than_one_at_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.com')
+
+tests_ai/test_validators.py:30: AssertionError
+_________________ test_more_than_one_at_is_rejected[a@b@c.com] _________________
+
+email = 'a@b@c.com'
+
+    @pytest.mark.parametrize("email", ["a@@b.com", "a@b@c.com"])
+    def test_more_than_one_at_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.com')
+
+tests_ai/test_validators.py:30: AssertionError
+_____________ test_domain_without_dot_is_rejected[user@localhost] ______________
+
+email = 'user@localhost'
+
+    @pytest.mark.parametrize("email", ["user@localhost", "first.last@example"])
+    def test_domain_without_dot_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@localhost')
+
+tests_ai/test_validators.py:36: AssertionError
+___________ test_domain_without_dot_is_rejected[first.last@example] ____________
+
+email = 'first.last@example'
+
+    @pytest.mark.parametrize("email", ["user@localhost", "first.last@example"])
+    def test_domain_without_dot_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@example')
+
+tests_ai/test_validators.py:36: AssertionError
+__________________ test_domain_starting_with_dot_is_rejected ___________________
+
+    def test_domain_starting_with_dot_is_rejected():
+        # '@'-ийн дараа шууд '.' — домэйн нэр хоосон
+>       assert is_valid_email("a@.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@.com')
+
+tests_ai/test_validators.py:41: AssertionError
+______________________ test_empty_local_part_is_rejected _______________________
+
+    def test_empty_local_part_is_rejected():
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:46: AssertionError
+__________________ test_test_com_domain_uppercase_is_rejected __________________
+
+    def test_test_com_domain_uppercase_is_rejected():
+        # Домэйн нэр том/жижиг үсэг ялгадаггүй
+>       assert is_valid_email("A@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai/test_validators.py:56: AssertionError
+__________________________ test_symbols_only_is_weak ___________________________
+
+    def test_symbols_only_is_weak():
+        # Үсэг ч, тоо ч байхгүй тул хамгийн сул
+>       assert password_strength("!!!!!!!!") == "weak"
+E       AssertionError: assert 'medium' == 'weak'
+E         
+E         - weak
+E         + medium
+
+tests_ai/test_validators.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_more_than_one_at_is_rejected[a@@b.com]
+FAILED tests_ai/test_validators.py::test_more_than_one_at_is_rejected[a@b@c.com]
+FAILED tests_ai/test_validators.py::test_domain_without_dot_is_rejected[user@localhost]
+FAILED tests_ai/test_validators.py::test_domain_without_dot_is_rejected[first.last@example]
+FAILED tests_ai/test_validators.py::test_domain_starting_with_dot_is_rejected
+FAILED tests_ai/test_validators.py::test_empty_local_part_is_rejected - Asser...
+FAILED tests_ai/test_validators.py::test_test_com_domain_uppercase_is_rejected
+FAILED tests_ai/test_validators.py::test_symbols_only_is_weak - AssertionErro...
+========================= 8 failed, 21 passed in 0.05s =========================

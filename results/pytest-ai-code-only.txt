@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/delgermaa/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/delgermaa/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_with_at_is_valid PASSED [  8%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_is_invalid PASSED [ 16%]
+tests_ai_code_only/test_validators_code_only.py::test_test_com_is_invalid PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_email_only_needs_at_sign PASSED [ 33%]
+tests_ai_code_only/test_validators_code_only.py::test_email_empty_local_part_allowed PASSED [ 41%]
+tests_ai_code_only/test_validators_code_only.py::test_email_multiple_at_allowed PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_uppercase_test_com_not_blocked PASSED [ 58%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_weak PASSED [ 66%]
+tests_ai_code_only/test_validators_code_only.py::test_letters_and_digits_strong PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_letters_only_medium PASSED [ 83%]
+tests_ai_code_only/test_validators_code_only.py::test_digits_only_medium PASSED [ 91%]
+tests_ai_code_only/test_validators_code_only.py::test_symbols_only_medium PASSED [100%]
+
+============================== 12 passed in 0.02s ==============================
