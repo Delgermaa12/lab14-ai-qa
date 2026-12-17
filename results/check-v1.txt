@@ -1,0 +1,5 @@
+Файл: data/users-v1.csv, өгөгдлийн мөр: 20
+  Мөр 9: age=0 — мужаас гадуур
+  Мөр 20: email='ethan.c@example' — формат буруу
+  Мөр 2, 15: ariunaa.b@example.com давхардсан
+Нийт асуудал: 3
