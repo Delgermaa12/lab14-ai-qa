@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/delgermaa/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/delgermaa/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 29 items
+
+tests_ai/test_validators.py::test_valid_emails_are_accepted[user@example.com] PASSED [  3%]
+tests_ai/test_validators.py::test_valid_emails_are_accepted[a@b.co] PASSED [  6%]
+tests_ai/test_validators.py::test_valid_emails_are_accepted[first.last@mail.example.mn] PASSED [ 10%]
+tests_ai/test_validators.py::test_valid_emails_are_accepted[user+tag@example.org] PASSED [ 13%]
+tests_ai/test_validators.py::test_missing_at_is_rejected PASSED          [ 17%]
+tests_ai/test_validators.py::test_more_than_one_at_is_rejected[a@@b.com] PASSED [ 20%]
+tests_ai/test_validators.py::test_more_than_one_at_is_rejected[a@b@c.com] PASSED [ 24%]
+tests_ai/test_validators.py::test_domain_without_dot_is_rejected[user@localhost] PASSED [ 27%]
+tests_ai/test_validators.py::test_domain_without_dot_is_rejected[first.last@example] PASSED [ 31%]
+tests_ai/test_validators.py::test_domain_starting_with_dot_follows_literal_spec PASSED [ 34%]
+tests_ai/test_validators.py::test_empty_local_part_is_rejected PASSED    [ 37%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected PASSED     [ 41%]
+tests_ai/test_validators.py::test_test_com_domain_uppercase_is_rejected PASSED [ 44%]
+tests_ai/test_validators.py::test_similar_domain_is_not_confused_with_test_com PASSED [ 48%]
+tests_ai/test_validators.py::test_empty_string_is_rejected PASSED        [ 51%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[] PASSED        [ 55%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[a] PASSED       [ 58%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[abc123] PASSED  [ 62%]
+tests_ai/test_validators.py::test_shorter_than_8_is_weak[abcd123] PASSED [ 65%]
+tests_ai/test_validators.py::test_exactly_8_with_letter_and_digit_is_strong PASSED [ 68%]
+tests_ai/test_validators.py::test_7_with_letter_and_digit_is_still_weak PASSED [ 72%]
+tests_ai/test_validators.py::test_letters_only_is_medium[abcdefgh] PASSED [ 75%]
+tests_ai/test_validators.py::test_letters_only_is_medium[ABCDEFGHIJ] PASSED [ 79%]
+tests_ai/test_validators.py::test_digits_only_is_medium[12345678] PASSED [ 82%]
+tests_ai/test_validators.py::test_digits_only_is_medium[0000000000] PASSED [ 86%]
+tests_ai/test_validators.py::test_symbols_only_is_medium PASSED          [ 89%]
+tests_ai/test_validators.py::test_letter_and_digit_long_is_strong[Passw0rd!] PASSED [ 93%]
+tests_ai/test_validators.py::test_letter_and_digit_long_is_strong[longpassword2026] PASSED [ 96%]
+tests_ai/test_validators.py::test_letter_and_digit_long_is_strong[\u043d\u0443\u0443\u0446\u04af\u04332026] PASSED [100%]
+
+============================== 29 passed in 0.03s ==============================

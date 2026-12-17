@@ -36,9 +36,12 @@ def test_domain_without_dot_is_rejected(email):
     assert is_valid_email(email) is False
 
 
-def test_domain_starting_with_dot_is_rejected():
-    # '@'-ийн дараа шууд '.' — домэйн нэр хоосон
-    assert is_valid_email("a@.com") is False
+def test_domain_starting_with_dot_follows_literal_spec():
+    # ЗАССАН (спецификаци тодорхойгүй): AI анх False гэж хүлээсэн.
+    # Спец 2 зөвхөн "'@'-ийн дараа дор хаяж нэг '.'" гэдэг — ".com" үүнийг хангана.
+    # Толинд байхгүй "домэйн нэр хоосон биш" дүрмийг зохиохгүй, шууд утгаар нь True.
+    # README-ийн "Тодруулах асуулт"-д бүртгэсэн.
+    assert is_valid_email("a@.com") is True
 
 
 # Спец 3: '@'-ийн өмнөх хэсэг хоосон биш
@@ -91,9 +94,10 @@ def test_digits_only_is_medium(pw):
     assert password_strength(pw) == "medium"
 
 
-def test_symbols_only_is_weak():
-    # Үсэг ч, тоо ч байхгүй тул хамгийн сул
-    assert password_strength("!!!!!!!!") == "weak"
+def test_symbols_only_is_medium():
+    # ЗАССАН (тестийн алдаа): AI "weak" гэж хүлээсэн. Спец: 'weak' зөвхөн урт < 8;
+    # урт >= 8 бөгөөд тоо ЭСВЭЛ үсэг дутуу бол 'medium'.
+    assert password_strength("!!!!!!!!") == "medium"
 
 
 @pytest.mark.parametrize("pw", ["Passw0rd!", "longpassword2026", "нууцүг2026"])
